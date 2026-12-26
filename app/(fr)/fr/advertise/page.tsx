@@ -1,0 +1,5 @@
+import {PageHeader} from "@/components/PageHeader";
+import ContactForm from "@/components/ContactForm";
+import {Monitor,Smartphone,ChartNoAxesCombined} from "lucide-react";
+export const metadata={title:"Publicité"};
+export default function Page(){return <div className="container inner-page"><PageHeader locale="fr" title="Publicité" description="Découvrez les opportunités publicitaires et les partenariats avec WIJHA."/><div className="service-grid">{[{icon:Monitor,t:"Publicité display",p:"Des emplacements sur la page d’accueil et les pages de rubriques."},{icon:Smartphone,t:"Publicité responsive",p:"Des formats adaptés aux différents écrans et appareils."},{icon:ChartNoAxesCombined,t:"Campagnes numériques",p:"Plusieurs options pour diffuser votre campagne au sein de l’actualité."}].map(({icon:Icon,t,p})=><div key={t}><Icon size={32}/><h2>{t}</h2><p>{p}</p></div>)}</div><div className="contact-layout"><ContactForm advertise/><div className="info-panel"><h2>Parlons de votre campagne.</h2><p>Présentez-nous vos objectifs, le format publicitaire et les emplacements adaptés à votre organisation.</p></div></div></div>}

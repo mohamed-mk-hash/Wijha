@@ -1,0 +1,5 @@
+import {PageHeader} from "@/components/PageHeader";
+import {Compass,Eye,Globe2} from "lucide-react";
+import Logo from "@/components/Logo";
+export const metadata={title:"À propos"};
+export default function Page(){return <div className="container inner-page"><PageHeader locale="fr" title="À propos"/><div className="about-panel"><Logo locale="fr"/><h2>Un regard plus clair. Un horizon plus large.</h2><p>WIJHA est un média numérique d’identité algérienne, consacré à l’actualité nationale et internationale, à la culture, au sport, à l’économie et aux technologies.</p><p>Nous souhaitons offrir une lecture claire de l’actualité sous plusieurs angles, accessible sur tous les appareils.</p></div><div className="service-grid">{[{icon:Compass,t:"Découverte",p:"Un accès rapide aux sujets et aux rubriques."},{icon:Eye,t:"Clarté",p:"Un contenu structuré pour une lecture confortable."},{icon:Globe2,t:"Ouverture",p:"Actualités locales et internationales au même endroit."}].map(({icon:Icon,t,p})=><div key={t}><Icon size={32}/><h2>{t}</h2><p>{p}</p></div>)}</div></div>}

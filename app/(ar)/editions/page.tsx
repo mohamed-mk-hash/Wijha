@@ -1,0 +1,6 @@
+import {PageHeader} from "@/components/PageHeader";
+import Link from "next/link";
+import {Newspaper,ArrowLeft} from "lucide-react";
+import {editions,formatDate,imagePaths} from "@/lib/content";
+export const metadata={title:"النسخة الرقمية"};
+export default function Page(){return <div className="container inner-page"><PageHeader title="النسخة الرقمية" description="تصفّح أرشيف الموضوعات والمقالات حسب تاريخ النشر."/><div className="edition-grid">{editions.map(({date,articles})=>{const lead=articles[0],label=formatDate(lead.publishedAt);return <article key={date} className="edition-card"><Link href={"/editions/"+date} className="paper-cover" aria-label={"أرشيف "+label}><div className="paper-masthead"><strong>وِجهة<span>.</span></strong><small>WIJHA</small></div><div className="paper-date">{label}</div><div className="paper-image" style={{backgroundImage:"url('"+imagePaths[lead.image]+"')"}}/><h3>{lead.title}</h3><div className="paper-lines"/><div className="paper-foot">وِجهة | الأرشيف اليومي</div></Link><h2>{label}</h2><p><Newspaper size={16}/> {articles.length} مقالات</p><Link href={"/editions/"+date} className="text-link">تصفّح الإصدار <ArrowLeft size={16}/></Link></article>})}</div></div>}

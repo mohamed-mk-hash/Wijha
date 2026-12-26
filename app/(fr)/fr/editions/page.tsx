@@ -1,0 +1,6 @@
+import {PageHeader} from "@/components/PageHeader";
+import Link from "next/link";
+import {Newspaper,ArrowLeft} from "lucide-react";
+import {editions,formatDate,imagePaths} from "@/lib/fr-content";
+export const metadata={title:"Édition numérique"};
+export default function Page(){return <div className="container inner-page"><PageHeader locale="fr" title="Édition numérique" description="Parcourez les archives des articles par date de publication."/><div className="edition-grid">{editions.map(({date,articles})=>{const lead=articles[0],label=formatDate(lead.publishedAt);return <article key={date} className="edition-card"><Link href={"/fr/editions/"+date} className="paper-cover" aria-label={"Archives du "+label}><div className="paper-masthead"><strong>WIJHA<span>.</span></strong><small>ACTUALITÉ</small></div><div className="paper-date">{label}</div><div className="paper-image" style={{backgroundImage:"url('"+imagePaths[lead.image]+"')"}}/><h3>{lead.title}</h3><div className="paper-lines"/><div className="paper-foot">WIJHA | Archives quotidiennes</div></Link><h2>{label}</h2><p><Newspaper size={16}/> {articles.length} articles</p><Link href={"/fr/editions/"+date} className="text-link">Consulter l’édition <ArrowLeft size={16}/></Link></article>})}</div></div>}

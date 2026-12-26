@@ -1,0 +1,7 @@
+import Link from "next/link";
+import {Radio,ArrowLeft} from "lucide-react";
+import {PageHeader} from "@/components/PageHeader";
+import {VideoStrip} from "@/components/Sections";
+import YouTubePlayer from "@/components/YouTubePlayer";
+export const metadata={title:"En direct"};
+export default function Page(){return <div className="container inner-page"><PageHeader locale="fr" title="En direct" description="Suivez la couverture de l’actualité en direct."/><div className="live-layout"><div className="live-stream-card"><YouTubePlayer poster="/images/editorial-8.webp" fallbackHref="https://www.youtube.com/channel/UCCCPCZNChQdGa9EkATeye4g/live" locale="fr" id="a47ckXKZjxI" title="France 24 en français – En direct" source="France 24"/><h2>France 24 en français — En direct</h2><p>Diffusion depuis la chaîne officielle sur YouTube.</p></div><aside className="schedule"><h2><Radio size={21}/> Suivre l’actualité</h2><p>Couverture en direct de France 24 en français.</p><div><Link href="/fr/latest" className="text-link">Actualités <ArrowLeft size={16}/></Link></div><div><Link href="/fr/videos" className="text-link">Reportages vidéo <ArrowLeft size={16}/></Link></div><div><a className="text-link" href="https://www.youtube.com/channel/UCCCPCZNChQdGa9EkATeye4g/live" target="_blank" rel="noopener noreferrer">Chaîne officielle sur YouTube <ArrowLeft size={16}/></a></div></aside></div><VideoStrip locale="fr"/></div>}
